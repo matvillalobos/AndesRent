@@ -1,0 +1,13 @@
+# Compilación de Maven (no se sube al repositorio)
+target/
+# Configuración personal de NetBeans / otros editores
+nbproject/private/
+nbactions.xml
+.idea/
+*.iml
+.vscode/
+# Instalador generado
+instalador/
+# Archivos temporales
+*.class
+*.log
