@@ -1,31 +1,54 @@
 package com.andesrent.dao;
 
 import com.andesrent.exception.DatosException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 /**
- * Única clase que conoce los datos de conexión a MySQL.
- * Si cambia la clave o el servidor, solo se modifica aquí.
+ * Única clase que conoce los datos de conexión a SQLite.
+ * La base es un archivo (andesrent.db) en la carpeta del usuario; no usa clave.
  */
 public final class ConexionBD {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/andesrent"
-            + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago";
-    private static final String USUARIO = "root";
-    private static final String CLAVE = "root"; // <-- CAMBIAR por la clave de su MySQL
+    private static final String URL = "jdbc:sqlite:" + System.getProperty("user.home")
+            + "/andesrent.db?foreign_keys=on";
+    private static boolean tablasCreadas = false;
 
     private ConexionBD() {
     }
 
     public static Connection obtenerConexion() throws DatosException {
         try {
-            return DriverManager.getConnection(URL, USUARIO, CLAVE);
-        } catch (SQLException e) {
-            throw new DatosException("No se pudo conectar a la base de datos. Revise que MySQL esté "
-                    + "encendido, que exista la base 'andesrent' y que la clave en ConexionBD sea correcta."
-                    + "\n\nDetalle técnico: " + e.getMessage(), e);
+            Connection conexion = DriverManager.getConnection(URL);
+            if (!tablasCreadas) {
+                crearTablas(conexion);
+                tablasCreadas = true;
+            }
+            return conexion;
+        } catch (SQLException | IOException e) {
+            throw new DatosException("No se pudo abrir la base de datos.\n\nDetalle técnico: " + e.getMessage(), e);
+        }
+    }
+
+    /** Ejecuta el script andesrent.sql (solo crea lo que todavía no existe). */
+    private static void crearTablas(Connection conexion) throws SQLException, IOException {
+        try (InputStream entrada = ConexionBD.class.getResourceAsStream("/andesrent.sql");
+             Statement sentencia = conexion.createStatement()) {
+            if (entrada == null) {
+                throw new IOException("No se encontró el script andesrent.sql");
+            }
+            String script = new String(entrada.readAllBytes(), StandardCharsets.UTF_8)
+                    .replaceAll("(?m)^\\s*--.*$", "");
+            for (String sql : script.split(";")) {
+                if (!sql.isBlank()) {
+                    sentencia.execute(sql);
+                }
+            }
         }
     }
 
