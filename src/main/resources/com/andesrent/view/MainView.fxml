@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="fondo" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.andesrent.controller.MainController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="encabezado">
+            <Label styleClass="titulo" text="⛰ AndesRent" />
+            <Label styleClass="subtitulo" text="Arriendo de equipos de montaña" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="10" left="15" right="10" top="15" />
+            </padding>
+
+            <!-- Búsqueda en tiempo real + filtro por tipo -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <TextField fx:id="txtBuscar" HBox.hgrow="ALWAYS"
+                           promptText="Buscar por código, nombre o RUT del cliente..." />
+                <Label text="Tipo:" styleClass="etiqueta" />
+                <ComboBox fx:id="cmbTipo" prefWidth="150" />
+            </HBox>
+
+            <!-- Botones de acciones -->
+            <HBox spacing="10">
+                <Button onAction="#onNuevo" styleClass="boton-principal" text="+ Nuevo equipo" />
+                <Button fx:id="btnEditar" onAction="#onEditar" styleClass="boton-secundario" text="Editar" />
+                <Button fx:id="btnAvanzar" onAction="#onAvanzarEstado" styleClass="boton-secundario" text="Avanzar estado ▶" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnEliminar" onAction="#onEliminar" styleClass="boton-peligro" text="Eliminar" />
+            </HBox>
+
+            <!-- Tabla de equipos -->
+            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="90" text="Código" />
+                    <TableColumn fx:id="colTipo" prefWidth="100" text="Tipo" />
+                    <TableColumn fx:id="colCliente" prefWidth="230" text="Cliente" />
+                    <TableColumn fx:id="colEstado" prefWidth="110" text="Estado" />
+                    <TableColumn fx:id="colValor" prefWidth="120" styleClass="col-derecha" text="Valor" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Panel de detalle con la imagen del equipo seleccionado -->
+    <right>
+        <VBox spacing="12" styleClass="panel-detalle" prefWidth="300">
+            <padding>
+                <Insets bottom="15" left="15" right="15" top="15" />
+            </padding>
+            <Label styleClass="titulo-panel" text="Detalle del equipo" />
+            <ImageView fx:id="imgEquipo" fitHeight="200" fitWidth="270" preserveRatio="true" styleClass="imagen" />
+            <Label fx:id="lblDetalle" styleClass="texto-detalle" wrapText="true" />
+        </VBox>
+    </right>
+
+    <!-- Indicadores permanentes -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="barra-indicadores">
+            <Label fx:id="lblCantidad" styleClass="indicador" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblTotal" styleClass="indicador" />
+        </HBox>
+    </bottom>
+</BorderPane>
