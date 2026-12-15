@@ -1,0 +1,239 @@
+/* =====================================================================
+   AndesRent - Hoja de estilos única para todas las vistas
+   Tema "montaña": verde bosque, tierra y naranja atardecer.
+   ===================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -color-bosque: #2E5339;
+    -color-bosque-claro: #3F7350;
+    -color-tierra: #6B4F3A;
+    -color-naranja: #E07A1F;
+    -color-fondo: #F4F1EA;
+    -color-texto: #2B2B2B;
+}
+
+.fondo {
+    -fx-background-color: -color-fondo;
+}
+
+/* ----- Encabezado ----- */
+.encabezado {
+    -fx-background-color: linear-gradient(to right, -color-bosque, -color-bosque-claro);
+    -fx-padding: 14 22 14 22;
+    -fx-spacing: 16;
+}
+
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #D9E6D5;
+    -fx-font-size: 15px;
+}
+
+.titulo-formulario {
+    -fx-text-fill: -color-bosque;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.etiqueta {
+    -fx-text-fill: -color-texto;
+    -fx-font-weight: bold;
+}
+
+/* ----- Botones ----- */
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-principal {
+    -fx-background-color: -color-naranja;
+    -fx-text-fill: white;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #C96A15;
+}
+
+.boton-secundario {
+    -fx-background-color: -color-bosque;
+    -fx-text-fill: white;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: -color-bosque-claro;
+}
+
+.boton-peligro {
+    -fx-background-color: #A63D40;
+    -fx-text-fill: white;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #8C3033;
+}
+
+.button:disabled {
+    -fx-background-color: #C9C5BB;
+    -fx-text-fill: #8A8678;
+    -fx-opacity: 1;
+}
+
+/* ----- Campos de texto y listas ----- */
+.text-field, .combo-box {
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-color: #C9C5BB;
+    -fx-background-color: white;
+}
+
+.text-field {
+    -fx-padding: 6 8 6 8;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -color-naranja;
+    -fx-prompt-text-fill: #9A9588;
+}
+
+.text-field:disabled, .combo-box:disabled {
+    -fx-opacity: 0.55;
+}
+
+/* ----- Paneles del formulario ----- */
+.titled-pane > .title {
+    -fx-background-color: -color-bosque;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.titled-pane > .title > .text {
+    -fx-fill: white;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .content {
+    -fx-background-color: white;
+    -fx-border-color: #C9C5BB;
+    -fx-padding: 12;
+}
+
+/* ----- Tabla ----- */
+.table-view {
+    -fx-background-radius: 6;
+    -fx-border-color: #C9C5BB;
+    -fx-border-radius: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -color-tierra;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: -color-tierra;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 34px;
+}
+
+.table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-text-fill: -color-texto;
+}
+
+.col-derecha {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* Un color distinto por cada estado del equipo */
+.table-row-cell.fila-reservado {
+    -fx-background-color: #FFF1C2;
+}
+
+.table-row-cell.fila-en-arriendo {
+    -fx-background-color: #D4EBCB;
+}
+
+.table-row-cell.fila-devuelto {
+    -fx-background-color: #DDDAD2;
+}
+
+.table-row-cell.fila-devuelto .table-cell {
+    -fx-text-fill: #77736A;
+}
+
+/* La fila seleccionada se ve naranja sin importar el estado del equipo */
+.table-row-cell:selected,
+.table-row-cell.fila-reservado:selected,
+.table-row-cell.fila-en-arriendo:selected,
+.table-row-cell.fila-devuelto:selected {
+    -fx-background-color: -color-naranja;
+}
+
+.table-row-cell:selected .table-cell,
+.table-row-cell.fila-devuelto:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* ----- Panel de detalle ----- */
+.panel-detalle {
+    -fx-background-color: white;
+    -fx-border-color: #C9C5BB;
+    -fx-border-width: 0 0 0 1;
+}
+
+.titulo-panel {
+    -fx-text-fill: -color-bosque;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.texto-detalle {
+    -fx-text-fill: -color-texto;
+    -fx-font-size: 13px;
+}
+
+.imagen {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0, 0, 2);
+}
+
+/* ----- Indicadores ----- */
+.barra-indicadores {
+    -fx-background-color: -color-bosque;
+    -fx-padding: 10 22 10 22;
+}
+
+.indicador {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* ----- Ventanas de mensaje ----- */
+.dialog-pane {
+    -fx-background-color: -color-fondo;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: -color-texto;
+}
+
+.dialog-pane .button {
+    -fx-background-color: -color-bosque;
+    -fx-text-fill: white;
+}
