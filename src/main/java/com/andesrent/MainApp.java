@@ -1,8 +1,8 @@
 package com.andesrent;
 
 import com.andesrent.controller.MainController;
-import com.andesrent.dao.ClienteDAOMySQL;
-import com.andesrent.dao.EquipoDAOMySQL;
+import com.andesrent.dao.ClienteDAOSQLite;
+import com.andesrent.dao.EquipoDAOSQLite;
 import com.andesrent.exception.DatosException;
 import com.andesrent.repository.EquipoRepository;
 import com.andesrent.util.Estilos;
@@ -20,8 +20,8 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage ventana) throws IOException {
-        // Se crea el Repository entregándole las implementaciones MySQL de los DAO
-        EquipoRepository repositorio = new EquipoRepository(new EquipoDAOMySQL(), new ClienteDAOMySQL());
+        // Se crea el Repository entregándole las implementaciones SQLite de los DAO
+        EquipoRepository repositorio = new EquipoRepository(new EquipoDAOSQLite(), new ClienteDAOSQLite());
         try {
             repositorio.cargarDatos();
         } catch (DatosException e) {
