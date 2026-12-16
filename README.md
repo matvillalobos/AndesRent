@@ -4,7 +4,7 @@ Aplicación de escritorio para gestionar el arriendo de equipos de montaña (car
 Permite registrar equipos asociados a un cliente, calcular el valor del arriendo, controlar su estado
 y consultar todo desde una tabla con búsqueda y filtros.
 
-**Integrantes:** (completar con los nombres del equipo)
+**Integrantes:** Javier gajardo y Matias Villalobos
 
 ## Tecnologías
 
